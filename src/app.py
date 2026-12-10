@@ -1,9 +1,13 @@
-NOTA_MINIMA = 3.0
+# Calculadora de Notas Universitarias - Proyecto Open Source
+# Calcula la nota definitiva de los 3 cortes (30%, 30%, 40%)
+
+NOTA_MINIMA = 3.0  # nota para aprobar
 
 
 def pedir_nota(mensaje):
+    """Pide una nota y repite hasta que sea un numero entre 0.0 y 5.0."""
     while True:
-        texto = input(mensaje).replace(",", ".")
+        texto = input(mensaje).replace(",", ".")  # acepta 3,5 o 3.5
         try:
             nota = float(texto)
         except ValueError:
@@ -15,10 +19,12 @@ def pedir_nota(mensaje):
 
 
 def calcular_definitiva(c1, c2, c3):
+    """Nota final con los porcentajes de cada corte."""
     return round(c1 * 0.30 + c2 * 0.30 + c3 * 0.40, 2)
 
 
 def nota_necesaria(c1, c2):
+    """Cuanto se necesita en el corte 3 para llegar a 3.0."""
     return round((NOTA_MINIMA - c1 * 0.30 - c2 * 0.30) / 0.40, 2)
 
 
